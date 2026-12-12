@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 500" width="1280" height="500" role="img" aria-labelledby="title desc">
+  <title id="title">Tiree</title>
+  <desc id="desc">A black island with a mint light and two pale blue bars floats above a blue horizon.</desc>
+  <defs>
+    <radialGradient id="sky" cx="50%" cy="100%" r="50%" gradientTransform="translate(0 -.08) scale(1 1.05)">
+      <stop stop-color="#dafefe"/>
+      <stop offset=".32" stop-color="#51baff"/>
+      <stop offset=".64" stop-color="#0f44d2"/>
+      <stop offset="1" stop-color="#030619"/>
+    </radialGradient>
+    <linearGradient id="night" x2="0" y2="1">
+      <stop stop-color="#010206"/>
+      <stop offset=".52" stop-color="#020618" stop-opacity=".66"/>
+      <stop offset="1" stop-color="#032273" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="aura">
+      <stop stop-color="#eaffff"/>
+      <stop offset=".25" stop-color="#7bfaff"/>
+      <stop offset=".6" stop-color="#0c6cff" stop-opacity=".39"/>
+      <stop offset="1" stop-color="#1850ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sea" x2="0" y2="1.2">
+      <stop stop-color="#76ffff"/>
+      <stop offset=".12" stop-color="#40faff"/>
+      <stop offset=".42" stop-color="#1292ed"/>
+      <stop offset="1" stop-color="#08265f"/>
+    </linearGradient>
+    <radialGradient id="light" cx=".5" cy="0" r=".58">
+      <stop stop-color="#fff"/>
+      <stop offset=".3" stop-color="#c2ffff" stop-opacity=".94"/>
+      <stop offset=".72" stop-color="#65f4ff" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#56f6ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="falloff">
+      <stop stop-color="#010a26" stop-opacity=".8"/>
+      <stop offset=".33" stop-color="#032ca2" stop-opacity=".04"/>
+      <stop offset=".5" stop-color="#00cbff" stop-opacity="0"/>
+      <stop offset=".67" stop-color="#032ca2" stop-opacity=".04"/>
+      <stop offset="1" stop-color="#010a26" stop-opacity=".8"/>
+    </linearGradient>
+    <linearGradient id="rim" x2="0" y2="1">
+      <stop stop-color="#b8d9ff"/>
+      <stop offset=".28" stop-color="#2a508f"/>
+      <stop offset=".66" stop-color="#020711"/>
+      <stop offset="1" stop-color="#beffff"/>
+    </linearGradient>
+    <linearGradient id="shell" x2="0" y2="1">
+      <stop stop-color="#152037"/>
+      <stop offset=".1" stop-color="#070b14"/>
+      <stop offset=".45" stop-color="#010206"/>
+      <stop offset=".82" stop-color="#010205"/>
+      <stop offset="1" stop-color="#0b1a28"/>
+    </linearGradient>
+    <linearGradient id="mint" x2="0" y2="1">
+      <stop stop-color="#82ffdf"/>
+      <stop offset="1" stop-color="#00cead"/>
+    </linearGradient>
+    <linearGradient id="type" x2="0" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#bcd8ff"/>
+    </linearGradient>
+    <filter id="soft" x="-1" y="-1" width="3" height="3">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <linearGradient id="line">
+      <stop stop-color="#7eb7ff" stop-opacity=".02"/>
+      <stop offset=".5" stop-color="white"/>
+      <stop offset="1" stop-color="#7eb7ff" stop-opacity=".02"/>
+    </linearGradient>
+    <clipPath id="frame">
+      <rect width="1280" height="500" rx="32"/>
+    </clipPath>
+    <path id="e" fill-rule="evenodd" d="M0 47C0 18 17 0 43 0 71 0 85 19 85 46V53H22C23 67 31 76 45 76 54 76 61 72 63 66H84C81 82 65 93 44 93 16 93 0 75 0 47ZM22 38H63Q62 17 43 17C31 17 23 26 22 38Z"/>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1280" height="500" fill="url(#sky)"/>
+    <rect width="1280" height="500" fill="url(#night)"/>
+    <ellipse cx="640" cy="452" rx="872" ry="394" fill="url(#aura)"/>
+    <ellipse cx="640" cy="448" rx="650" ry="183" fill="url(#aura)"/>
+    <path d="M-8 501V489Q640 363 1288 489V501Z" fill="url(#sea)"/>
+    <path d="M-8 501V489Q640 363 1288 489V501Z" fill="url(#light)"/>
+    <path d="M-8 501V489Q640 363 1288 489V501Z" fill="url(#falloff)"/>
+    <path d="M-8 489Q640 363 1288 489" stroke="url(#line)" stroke-width="3" fill="none"/>
+
+    <g transform="translate(454 77)" fill="url(#type)">
+      <path d="M0 4H96V24H60V125H36V24H0ZM104 35H127V125H104ZM139 35H161V51H162Q168 30 192 34V55C172 52 162 60 162 76V125H139Z"/>
+      <circle cx="115.5" cy="12.5" r="12.5" fill="#fff"/>
+      <use href="#e" x="195" y="34"/>
+      <use href="#e" x="287" y="34"/>
+    </g>
+
+    <ellipse cx="640" cy="473" rx="173" ry="14" fill="#032461" fill-opacity=".52" filter="url(#soft)"/>
+    <g transform="translate(442 262)">
+      <rect x="-1" y="-1" width="398" height="118" rx="59" fill="#050918" fill-opacity=".14" filter="url(#soft)"/>
+      <rect width="396" height="116" rx="58" fill="url(#shell)" stroke="url(#rim)" stroke-width="1.5"/>
+      <circle cx="58" cy="58" r="22" fill="#00f7bf" fill-opacity=".23" filter="url(#soft)"/>
+      <circle cx="58" cy="58" r="21" fill="url(#mint)"/>
+      <g fill="#bfd9ff">
+        <rect x="180" y="46" width="119" height="24" rx="12"/>
+        <rect x="310" y="46" width="54" height="24" rx="12"/>
+      </g>
+    </g>
+  </g>
+</svg>
