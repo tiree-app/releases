@@ -1,0 +1,42 @@
+name: Submit Tiree to WinGet
+
+on:
+  release:
+    types: [published, released]
+  workflow_dispatch:
+    inputs:
+      validate_only:
+        description: Validate the latest stable manifest without submitting a PR
+        type: boolean
+        default: false
+  schedule:
+    - cron: '21 3,15 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tiree-winget
+  cancel-in-progress: false
+
+jobs:
+  manifest:
+    if: github.repository == 'tiree-app/releases' && (github.event_name != 'release' || !github.event.release.prerelease)
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Validate installers and submit the latest stable release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.WINGET_TOKEN || github.token }}
+          SUBMIT: ${{ !inputs.validate_only && secrets.WINGET_TOKEN != '' }}
+        run: |
+          $submit = $env:SUBMIT -eq 'true'
+          ./.github/winget/submit.ps1 -Submit:$submit
+          if (!$submit) {
+            Write-Output '::notice::Validation only. Set WINGET_TOKEN to enable submissions and run this workflow again.'
+          }

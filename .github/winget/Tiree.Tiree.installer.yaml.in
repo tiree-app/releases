@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.28.0.schema.json
+
+PackageIdentifier: Tiree.Tiree
+PackageVersion: {version}
+InstallerType: exe
+Scope: user
+InstallModes:
+- interactive
+- silent
+- silentWithProgress
+InstallerSwitches:
+  Silent: --silent
+  SilentWithProgress: --silent
+UpgradeBehavior: install
+ProductCode: Tiree.Desktop
+ReleaseDate: {date}
+Installers:
+- Architecture: x64
+  InstallerUrl: https://github.com/tiree-app/releases/releases/download/v{version}/Tiree-win-x64-Velopack.exe
+  InstallerSha256: {x64}
+- Architecture: arm64
+  InstallerUrl: https://github.com/tiree-app/releases/releases/download/v{version}/Tiree-win-arm64-Velopack.exe
+  InstallerSha256: {arm64}
+ManifestType: installer
+ManifestVersion: 1.28.0
