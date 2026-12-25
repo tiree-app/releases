@@ -1,20 +1,20 @@
 {
-  "tag_name": "v0.1.6",
-  "published_at": "2026-12-25T21:55:57Z",
+  "tag_name": "v0.1.7",
+  "published_at": "2026-12-25T23:39:13Z",
   "assets": [
     {
       "name": "Tiree-win-arm64-Setup.exe",
       "state": "uploaded",
       "size": 106622224,
-      "digest": "sha256:a82c5813a1fc2f9cdf26b7f5199681a1a2dc2b011d0b588a3a25b948a7332901",
-      "browser_download_url": "https://github.com/tiree-app/releases/releases/download/v0.1.6/Tiree-win-arm64-Setup.exe"
+      "digest": "sha256:0b7ca5ee8fc23e71a7cc7d400e1b7b90b242ea869b8bf91ebfcaf06fdb1e471c",
+      "browser_download_url": "https://github.com/tiree-app/releases/releases/download/v0.1.7/Tiree-win-arm64-Setup.exe"
     },
     {
       "name": "Tiree-win-x64-Setup.exe",
       "state": "uploaded",
       "size": 129347344,
-      "digest": "sha256:728cadd0a74bb48c9305bf78a64cc135d3296ea20156aed14552343e1fea25c8",
-      "browser_download_url": "https://github.com/tiree-app/releases/releases/download/v0.1.6/Tiree-win-x64-Setup.exe"
+      "digest": "sha256:a9384e6d4373c919951c60fa28f944e2f8571fffd96d72ad2490c844bbb4d72f",
+      "browser_download_url": "https://github.com/tiree-app/releases/releases/download/v0.1.7/Tiree-win-x64-Setup.exe"
     }
   ]
 }
