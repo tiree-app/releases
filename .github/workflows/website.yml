@@ -2,7 +2,7 @@ name: Refresh website downloads
 
 on:
   release:
-    types: [published, released, edited]
+    types: [published, edited]
   workflow_dispatch:
 
 permissions:
