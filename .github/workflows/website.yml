@@ -1,0 +1,53 @@
+name: Refresh website downloads
+
+on:
+  release:
+    types: [published, released, edited]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tiree-downloads
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.event_name == 'workflow_dispatch' || !github.event.release.prerelease
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: main
+          persist-credentials: true
+      - name: Publish installer metadata for the latest stable release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # Read Latest again on every attempt, including reruns of older events.
+          for attempt in 1 2 3 4; do
+            if gh api "repos/$GITHUB_REPOSITORY/releases/latest" | jq -e '
+              select(.draft == false and .prerelease == false)
+              | select(.tag_name | test("^v[0-9]+[.][0-9]+[.][0-9]+$"))
+              | {tag_name, published_at, assets: [
+                  .assets[]
+                  | select(.name == "Tiree-win-x64-Setup.exe" or .name == "Tiree-win-arm64-Setup.exe")
+                  | select(.state == "uploaded" and .size > 0 and (.digest | test("^sha256:[0-9a-f]{64}$")))
+                  | {name, state, size, digest, browser_download_url}
+                ] | sort_by(.name)}
+              | select([.assets[].name] == ["Tiree-win-arm64-Setup.exe", "Tiree-win-x64-Setup.exe"])
+            ' > latest.json; then
+              break
+            fi
+            if [ "$attempt" -eq 4 ]; then exit 1; fi
+            sleep 30
+          done
+          git add -- latest.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Refresh downloads for $(jq -r .tag_name latest.json)"
+          git push origin HEAD:main
